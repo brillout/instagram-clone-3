@@ -1,0 +1,74 @@
+@import './assets/fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-white text-ig-text antialiased;
+    font-family: theme('fontFamily.sans');
+  }
+
+  /* Instagram-style thin, unobtrusive scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c7c7c7 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #c7c7c7;
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-ig-blue text-white font-semibold rounded-lg px-4 py-1.5 text-sm
+           transition-colors hover:bg-[#1877f2] disabled:opacity-40 disabled:cursor-default;
+  }
+
+  .btn-secondary {
+    @apply bg-[#efefef] text-ig-text font-semibold rounded-lg px-4 py-1.5 text-sm
+           transition-colors hover:bg-[#dbdbdb] disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full bg-[#fafafa] border border-ig-border rounded-[3px] px-2 py-[9px]
+           text-xs placeholder:text-ig-muted focus:border-[#a8a8a8] focus:outline-none;
+  }
+
+  .link-blue {
+    @apply text-ig-blue font-semibold hover:opacity-70;
+  }
+}
+
+/* The animated Instagram gradient ring used around story avatars */
+.story-ring {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+/* Hide scrollbars for horizontal strips like the stories bar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
